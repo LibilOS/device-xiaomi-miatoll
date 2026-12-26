@@ -1,0 +1,7 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: libilos-motor
+
+Files: *
+Copyright: 2026 LibilOS
+License: GPL-2.0-only
+ See /usr/share/common-licenses/GPL-2

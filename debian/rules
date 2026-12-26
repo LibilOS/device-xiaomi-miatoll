@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+# KERNEL_SRC: fuente del kernel; KERNEL_OUT: su carpeta de compilación, con Module.symvers
+K := 7.3.11-libilos
+%:
+	dh $@
+override_dh_auto_configure override_dh_auto_clean override_dh_auto_test:
+override_dh_auto_build:
+	test "$$(cat $(KERNEL_OUT)/include/config/kernel.release)" = $(K)
+	$(MAKE) -C $(KERNEL_SRC) O=$(KERNEL_OUT) M=$(CURDIR)/motor ARCH=arm64 LLVM=1 W=1 modules
+override_dh_auto_install:
+	install -D -m644 -t debian/libilos-motor/usr/lib/modules/$(K)/updates motor/aw8624-haptics.ko
+	llvm-strip --strip-debug debian/libilos-motor/usr/lib/modules/$(K)/updates/aw8624-haptics.ko
+	install -D -m644 -t debian/libilos-motor/usr/lib/modprobe.d motor/libilos-motor.conf
+override_dh_strip:

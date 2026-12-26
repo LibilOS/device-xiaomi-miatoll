@@ -1,0 +1,13 @@
+Source: libilos-motor
+Section: kernel
+Priority: optional
+Maintainer: LibilOS <libilos@localhost>
+Build-Depends: debhelper-compat (= 13), clang, lld, llvm
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: libilos-motor
+Architecture: arm64
+Depends: ${misc:Depends}, kmod
+Description: Motor de vibración AW8624 para el kernel 7.3.11-libilos
+ Controlador propio del motor del Redmi Note 9 Pro.

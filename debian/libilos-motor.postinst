@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+K=7.3.11-libilos
+depmod -a $K
+if [ "$(uname -r)" = $K ] && [ -d /run/systemd/system ]; then
+	for m in aw8624-haptics aw8695-haptics drv2624; do modprobe -r $m 2>/dev/null || true; done
+	modprobe aw8624-haptics || true
+fi
+#DEBHELPER#

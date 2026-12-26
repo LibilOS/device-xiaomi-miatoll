@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then depmod -a 7.3.11-libilos || true; fi
+#DEBHELPER#
