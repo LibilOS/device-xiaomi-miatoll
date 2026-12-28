@@ -1,0 +1,8 @@
+#!/bin/sh
+[ "$1" = prereqs ] && exit 0
+. /usr/share/initramfs-tools/hook-functions
+copy_exec /sbin/blkid; copy_exec /sbin/fsck.ext4
+# Pantalla y táctil van dentro del kernel; su firmware hace falta desde el principio
+for f in focaltech_ts_fw_huaxing.bin qcom/a630_sqe.fw qcom/a630_gmu.bin qcom/sm7125/miatoll/a615_zap.mbn; do
+	[ ! -e /usr/lib/firmware/$f ] || copy_file firmware /usr/lib/firmware/$f; done
+exit 0

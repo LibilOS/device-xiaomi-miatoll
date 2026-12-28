@@ -1,0 +1,2 @@
+# Solo sirve mientras no haya contraseña: el propio programa se niega después.
+libil ALL=(root) NOPASSWD: /usr/lib/libilos/primera-clave ""

@@ -1,0 +1,13 @@
+[Unit]
+Description=Red por USB de LibilOS
+After=systemd-modules-load.service sys-kernel-config.mount
+Wants=sys-kernel-config.mount
+Before=systemd-networkd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/libilos/usb-red
+
+[Install]
+WantedBy=multi-user.target

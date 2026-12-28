@@ -1,3 +1,11 @@
+libilos-motor (0.1.5) trixie; urgency=medium
+
+  * Se incorpora la fuente de 0.1.3 y 0.1.4, la confirmada en el teléfono.
+  * Paquetes nuevos: libilos-miatoll (sonido, arranque y servicios del equipo)
+    y libilos-desarrollo (red USB, SSH y primera contraseña).
+
+ -- LibilOS <libilos@localhost>  Sun, 27 Dec 2026 18:30:00 -0600
+
 libilos-motor (0.1.2) trixie; urgency=medium
 
   * Primera versión en su propio repositorio.

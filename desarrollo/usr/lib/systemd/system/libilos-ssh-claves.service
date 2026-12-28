@@ -1,0 +1,12 @@
+[Unit]
+Description=Crea las llaves SSH propias del equipo
+# La de Debian solo corre con ConditionFirstBoot, que una imagen con machine-id vacío no cumple.
+Before=ssh.service
+ConditionPathExists=!/etc/ssh/ssh_host_ed25519_key
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/ssh-keygen -A
+
+[Install]
+WantedBy=multi-user.target

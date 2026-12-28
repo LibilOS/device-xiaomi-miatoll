@@ -11,4 +11,13 @@ override_dh_auto_install:
 	install -D -m644 -t debian/libilos-motor/usr/lib/modules/$(K)/updates motor/aw8624-haptics.ko
 	llvm-strip --strip-debug debian/libilos-motor/usr/lib/modules/$(K)/updates/aw8624-haptics.ko
 	install -D -m644 -t debian/libilos-motor/usr/lib/modprobe.d motor/libilos-motor.conf
+	mkdir -p debian/libilos-miatoll debian/libilos-desarrollo
+	cp -r --no-preserve=ownership equipo/. debian/libilos-miatoll/
+	cp -r --no-preserve=ownership desarrollo/. debian/libilos-desarrollo/
+	chmod 755 debian/libilos-desarrollo/usr/lib/libilos/* debian/libilos-miatoll/usr/share/initramfs-tools/hooks/libilos
+# sudo ignora reglas que otros puedan leer o escribir
+override_dh_fixperms:
+	dh_fixperms
+	chmod 440 debian/libilos-desarrollo/etc/sudoers.d/libilos-primera-clave
+override_dh_installsystemd:
 override_dh_strip:

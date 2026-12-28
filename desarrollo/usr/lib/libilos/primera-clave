@@ -1,0 +1,7 @@
+#!/bin/sh
+# Pone la primera contraseña de administrador de un sistema recién instalado. Si ya hay una, no hace nada.
+set -eu
+[ "$(id -u)" = 0 ] || { echo "Ejecútalo con sudo"; exit 1; }
+[ "$(LC_ALL=C passwd -S libil | cut -d' ' -f2)" = L ] || { echo "Ya hay una contraseña de administrador. Para cambiarla: passwd"; exit 1; }
+echo "Elige la contraseña de administrador. No uses tu PIN."
+exec passwd libil

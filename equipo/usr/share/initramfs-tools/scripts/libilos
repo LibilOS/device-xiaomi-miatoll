@@ -1,0 +1,26 @@
+# Arranque de LibilOS. Línea del kernel: boot=libilos libilos.disco=UUID=... [libilos.raiz=/carpeta]
+# Sin libilos.raiz, la partición entera es el sistema; con ella, la raíz es una carpeta de esa partición.
+mountroot()
+{
+	disco=; raiz=/
+	for x in $(cat /proc/cmdline); do case $x in
+		libilos.disco=*) disco=${x#libilos.disco=} ;;
+		libilos.raiz=*) raiz=${x#libilos.raiz=} ;;
+	esac; done
+	[ -n "$disco" ] || panic "LibilOS: falta libilos.disco"
+	n=0; while ! dev=$(blkid -l -t "$disco" -o device) || [ -z "$dev" ]; do
+		n=$((n+1)); [ $n -gt 60 ] && panic "LibilOS: no aparece $disco"; sleep 0.5; done
+	modprobe ext4 2>/dev/null || true
+	fsck.ext4 -p "$dev" >/run/libilos-fsck.log 2>&1 || true
+	if [ "$raiz" = / ]; then
+		mount -t ext4 -o rw,noatime "$dev" "${rootmnt}" || panic "LibilOS: no monta $dev"
+	else
+		mkdir -p /run/libilos-disco
+		mount -t ext4 -o rw,noatime "$dev" /run/libilos-disco || panic "LibilOS: no monta $dev"
+		mount -o bind "/run/libilos-disco$raiz" "${rootmnt}" || panic "LibilOS: no monta la raíz"
+	fi
+	[ -x "${rootmnt}/usr/lib/systemd/systemd" ] || panic "LibilOS: no hay sistema en $raiz"
+}
+mount_top() { :; }
+mount_premount() { :; }
+mount_bottom() { :; }

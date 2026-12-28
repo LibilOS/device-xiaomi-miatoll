@@ -11,3 +11,16 @@ Architecture: arm64
 Depends: ${misc:Depends}, kmod
 Description: Motor de vibración AW8624 para el kernel 7.3.11-libilos
  Controlador propio del motor del Redmi Note 9 Pro.
+
+Package: libilos-miatoll
+Architecture: all
+Depends: ${misc:Depends}, libilos-motor, initramfs-tools, zstd, alsa-ucm-conf, hexagonrpcd, rmtfs, tqftpserv, qrtr-tools, libspa-0.2-bluetooth
+Description: Ajustes de LibilOS para el Redmi Note 9 Pro
+ Perfil de sonido, arranque, botón de encendido y servicios del equipo.
+ El firmware no viene aquí: se extrae del propio teléfono.
+
+Package: libilos-desarrollo
+Architecture: all
+Depends: ${misc:Depends}, openssh-server, sudo, systemd
+Description: Acceso de desarrollo a LibilOS
+ Red por USB, SSH solo con llave y primera contraseña de administrador.

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Red por USB (NCM) para desarrollo: 172.16.42.1
+set -eu
+modprobe libcomposite 2>/dev/null || true
+G=/sys/kernel/config/usb_gadget/libilos; [ -d $G ] && exit 0
+n=0; while [ -z "$(ls /sys/class/udc 2>/dev/null)" ]; do n=$((n+1)); [ $n -gt 60 ] && exit 1; sleep 0.5; done
+mkdir -p $G; cd $G; echo 0x18d1 > idVendor; echo 0xd001 > idProduct
+mkdir -p strings/0x409 configs/c.1/strings/0x409 functions/ncm.usb0
+echo LibilOS > strings/0x409/manufacturer; echo "LibilOS Redmi Note 9 Pro" > strings/0x409/product
+echo "Red USB" > configs/c.1/strings/0x409/configuration
+echo 02:4c:69:62:69:01 > functions/ncm.usb0/host_addr; echo 02:4c:69:62:69:02 > functions/ncm.usb0/dev_addr
+ln -s functions/ncm.usb0 configs/c.1/; ls /sys/class/udc | head -1 > UDC

@@ -3,7 +3,8 @@
 Lo que depende de este teléfono. Probado solo en `joyeuse` con panel Huaxing.
 
 - `motor/`: controlador propio del motor de vibración AW8624. Paquete `libilos-motor`, atado al kernel 7.3.11-libilos.
-- `archivos/`: rutas de sonido (UCM) y ajustes que la imagen copia al sistema.
+- `equipo/`: sonido (UCM), arranque y servicios del equipo. Paquete `libilos-miatoll`.
+- `desarrollo/`: red por USB, SSH con llave y primera contraseña de administrador. Paquete `libilos-desarrollo`.
 - `pruebas/motor.py`: mide con el micrófono si el motor vibra, sin guardar audio.
 
 El firmware no está aquí: se extrae del propio teléfono y no se publica.
